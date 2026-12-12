@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>employee data</h1>
+    {% if employee%}
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Employee number</th>
+                <th>Employee name</th>
+                <th>Employee salary</th>
+            </tr>
+            {% for emp in employee%}
+            <tr>
+                <th>{{emp.id}}</th>
+                <th>{{emp.emp_id}}</th>
+                <th>{{emp.emp_name}}</th>
+                <th>{{emp.emp_salaery}}</th>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <h3>no records found</h3>
+        {% endif %}
+    </body>
+</html>

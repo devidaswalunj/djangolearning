@@ -15,3 +15,6 @@ def Student_details(request):
     d1={'date': dt,  'fname' :fname, 'city' :city}
 
     return render(request,"testapp/studentdetails.html",d1)
+
+def contactpage(request):
+    return render(request, "testapp/contactpage.html")

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="POST">
+             {% csrf_token %}
+            <label>enter employee id</label><input type="number", name="id", value="id"/>
+            <label>enter employee no</label><input type="number", name="eno", value="eno"/>
+            <label>enter employee name</label><input type="text", name="ename", value="ename"/>
+            <label>enter employee salary</label><input type="number", name="esal", value="esal"/>
+            <input type="submit"  name="submit" />
+
+    </form>
+</body>
+</html>

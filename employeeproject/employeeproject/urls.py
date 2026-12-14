@@ -21,5 +21,9 @@ from employeeapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('employee data/',views.employee)
+    path('employee data/', views.employee, name='employee'),
+    path('dashbord/', views.employeedashbord, name='employeedashbord'),
+    path('inset employee/',views.employeeinsert, name='insert'),
+    path('update employee/<int:id>', views.employeeupdate, name='employee update'),
+    path('delete employee/<int:id>', views.deleteemployee, name='delete employee'),
 ]

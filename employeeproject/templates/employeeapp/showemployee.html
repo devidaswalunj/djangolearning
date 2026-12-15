@@ -17,10 +17,13 @@
             </tr>
             {% for emp in employee%}
             <tr>
-                <th>{{emp.id}}</th>
-                <th>{{emp.emp_id}}</th>
-                <th>{{emp.emp_name}}</th>
-                <th>{{emp.emp_salaery}}</th>
+                <td>{{emp.id}}</td>
+                <td>{{emp.emp_id}}</td>
+                <td>{{emp.emp_name}}</td>
+                <td>{{emp.emp_salaery}}</td>
+                <td><a href="{% url 'employee update' emp.id %}">update</a></td>
+
+                <td><a href="{% url 'delete employee' emp.id %}">delete</a></td>
             </tr>
             {% endfor %}
         </table>

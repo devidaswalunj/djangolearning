@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.http import response
 from employeeapp import models   #Employee
 from django.http import HttpResponse
@@ -30,17 +30,28 @@ def employeeinsert(request):
     # emp.save()
     # return  HttpResponse("record save")
 
-def employeeupdate(request,id):
-    en=108
-    enm="rohit"
-    esal=80000
-    e1=models.Employee(id=id,emp_id=en,emp_name=enm,emp_salaery=esal)
-    e1.save()
+def employeeupdate(request, id):
+    
+    if request.method == 'POST':
+        emp.emp_id = request.POST.get('eno')
+        emp.emp_name = request.POST.get('ename')
+        emp.emp_salaery = request.POST.get('esal')
+        emp.save()
+        return redirect('employee')
+    else:
+        emp = models.Employee.objects.get(id=id)
+        return render(request, 'employeeapp/employeeupdate.html', {'emp': emp})
+    
+    # en=108
+    # enm="rohit"
+    # esal=80000
+    # e1=models.Employee(id=id,emp_id=en,emp_name=enm,emp_salaery=esal)
+    # e1.save()
 
-    return render(request, 'employeeapp/employeeupdate.html', {'id':id})
+    # return render(request, 'employeeapp/employeeupdate.html', {'id':id})
 
-def deleteemployee(request,id):
-    emp=models.Employee.objects.get(id=id)
+def deleteemployee(request, id):
+    emp = models.Employee.objects.get(id=id)
     emp.delete()
 
-    return render(request, 'employeeapp/employeedelete.html',{'id':id})
+    return redirect('employee')

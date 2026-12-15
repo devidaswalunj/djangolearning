@@ -7,6 +7,14 @@
 </head>
 <body>
     <h1>update employee</h1>
-    <h4>employee id :{{id}}</h4>
+    <form action="" method="POST">
+             {% csrf_token %}
+            <label>enter employee id</label><input type="number" name="id" value="{{emp.id}}" readonly />
+            <label>enter employee no</label><input type="number" name="eno" value="{{emp.emp_id}}" required />
+            <label>enter employee name</label><input type="text" name="ename" value="{{emp.emp_name}}" required />
+            <label>enter employee salary</label><input type="number" name="esal" value="{{emp.emp_salaery}}" required />
+            <input type="submit"  name="update" value="update" />
+
+    </form>
 </body>
 </html>

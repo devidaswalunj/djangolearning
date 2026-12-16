@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <main class="container mt-5">
+        <h1>{{ title }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label" for="roll_no">Student roll number</label>
+                <input class="form-control" id="roll_no" name="roll_no" type="number"
+                       value="{{ student.Student_Roll_NO|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="name">Student name</label>
+                <input class="form-control" id="name" name="name" type="text"
+                       value="{{ student.Student_Name|default:'' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="mark">Student mark</label>
+                <input class="form-control" id="mark" name="mark" type="number"
+                       value="{{ student.Student_Mark|default:'' }}" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Save</button>
+            <a class="btn btn-secondary" href="{% url 'student_info' %}">Cancel</a>
+        </form>
+    </main>
+</body>
+</html>

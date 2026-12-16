@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+    <label>doctor_id</label>
+    <input type="number" name="docid"><br><br>
+
+    <label>first_name</label>
+    <input type="text" name="fname"><br><br>
+
+    <label>last_name</label>
+    <input type="text" name="lname"><br><br>
+
+    <label>gender</label>
+    <select name="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <label>date_of_birth</label>
+    <input type="date" name="dob"><br><br>
+
+    <label>email</label>
+    <input type="email" name="email"><br><br>
+
+    <label>phone_number</label>
+    <input type="number" name="phone" maxlength="10"><br><br>
+
+    <label>registration_number</label>
+    <input type="text" name="reg_no"><br><br>
+
+    <label>years_of_experience</label>
+    <input type="number" name="yoe" ><br><br>
+
+    <label>consultation_fee</label>
+    <input type="number" name="consultation_fee" ><br><br>
+
+    <label>bio</label>
+    <textarea name="bio" rows="4" cols="30"></textarea><br><br>
+
+    <label>profile_photo_url</label>
+    <input type="url" name="photo"><br><br>
+
+    <button type="submit">Submit</button>
+
+</form>
+</body>
+</html>

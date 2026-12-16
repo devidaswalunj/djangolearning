@@ -21,6 +21,7 @@ from Hospitalstaffprojectapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.index , name='index'),
-    path('allstaff/', views.allstaff, name='allstaff')
+    path('allstaff/', views.allstaff, name='allstaff'),
+    path('insertdoctor/',views.insertdoctor, name='insertdoctor')
 
 ]

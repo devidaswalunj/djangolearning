@@ -26,6 +26,9 @@
                         <li class="nav-item">
                             <a class="nav-link active" href="{% url 'allstaff' %}">Staff</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'insertdoctor' %}">insertdoctor</a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -53,7 +56,7 @@
                     <th>Experience</th>
                     <th>Consultation Fee</th>
                     <th>Bio</th>
-                    <th>Profile Photo</th>
+                    <th>Doctor Photo</th>
                 </tr>
             </thead>
 
@@ -73,8 +76,8 @@
                     <td>{{doc.bio}}</td>
 
                     <td>
-                        {% if doc.profile_photo %}
-                            <img src="{{doc.profile_photo.url}}"
+                        {% if doc.doctor_photo %}
+                            <img src="{{ doc.doctor_photo.url }}"
                                  class="rounded-circle border"
                                  width="70" height="70"
                                  style="object-fit: cover;">

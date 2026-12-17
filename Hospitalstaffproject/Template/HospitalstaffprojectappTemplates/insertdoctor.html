@@ -6,13 +6,16 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="" method="post">
+    <form action="" method="post" enctype="multipart/form-data">
         {% csrf_token %}
     <label>doctor_id</label>
     <input type="number" name="docid"><br><br>
 
     <label>first_name</label>
     <input type="text" name="fname"><br><br>
+
+    <label>middle_name</label>
+    <input type="text" name="mname"><br><br>
 
     <label>last_name</label>
     <input type="text" name="lname"><br><br>
@@ -46,8 +49,8 @@
     <label>bio</label>
     <textarea name="bio" rows="4" cols="30"></textarea><br><br>
 
-    <label>profile_photo_url</label>
-    <input type="url" name="photo"><br><br>
+    <label>Doctor photo</label>
+    <input type="file" name="photo"><br><br>
 
     <button type="submit">Submit</button>
 

@@ -121,3 +121,6 @@ STATIC_URL = 'static/'
 STATICFILES_DIR=[
     'STATIC_DIR',
 ]
+
+MEDIA_ROOT=BASE_DIR/'media'
+MEDIA_URL='/media/'

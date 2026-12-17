@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.http import HttpResponse
 from Hospitalstaffprojectapp.models import *
 # Create your views here.
@@ -15,6 +15,7 @@ def insertdoctor(request):
     if request.method=="POST":
         docid=request.POST.get('docid')
         fname=request.POST.get('fname')
+        mname=request.POST.get('mname')
         lname=request.POST.get('lname')
         gender=request.POST.get('gender')
         dob=request.POST.get('dob')
@@ -24,13 +25,15 @@ def insertdoctor(request):
         yoe=request.POST.get('yoe')
         consultation_fee=request.POST.get('consultation_fee')
         bio=request.POST.get('bio')
-        photo=request.POST.get('photo')
+        photo=request.FILES.get('photo')
 
-        doc = Doctor(doctor_id=docid, first_name=fname, middle_name=lname, last_name=lname, gender=gender, date_of_birth=dob,
+        doc = Doctor(doctor_id=docid, first_name=fname, middle_name=mname, last_name=lname, gender=gender, date_of_birth=dob,
         email=email, phone_number=phone, registration_number=reg_no, years_of_experience=yoe, consultation_fee=consultation_fee,
-        bio=bio, profile_photo_url=photo)
+        bio=bio, doctor_photo=photo)
         doc.save()
-        return render(request,'HospitalstaffprojectappTemplates/insertdoctor.html')
+        return redirect('allstaff')
 
     else:
-        return render(request,'HospitalstaffprojectappTemplates/insertdoctor.html')
+        doc=Doctor()
+        data=Doctor.objects.all()
+        return render(request,'HospitalstaffprojectappTemplates/insertdoctor.html',{'data':data})

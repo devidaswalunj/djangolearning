@@ -12,13 +12,14 @@
     <input type="number" name="docid"><br><br>
 
     <label>first_name</label>
-    <input type="text" name="fname"><br><br>
+    <input type="text" name="fname" required><br><br>
+    
 
     <label>middle_name</label>
     <input type="text" name="mname"><br><br>
 
     <label>last_name</label>
-    <input type="text" name="lname"><br><br>
+    <input type="text" name="lname" required><br><br>
 
     <label>gender</label>
     <select name="gender">
@@ -32,13 +33,13 @@
     <input type="date" name="dob"><br><br>
 
     <label>email</label>
-    <input type="email" name="email"><br><br>
+    <input type="email" name="email" required><br><br>
 
     <label>phone_number</label>
-    <input type="number" name="phone" maxlength="10"><br><br>
+    <input type="text" name="phone" maxlength="20" required><br><br>
 
     <label>registration_number</label>
-    <input type="text" name="reg_no"><br><br>
+    <input type="text" name="reg_no" required><br><br>
 
     <label>years_of_experience</label>
     <input type="number" name="yoe" ><br><br>
@@ -50,7 +51,7 @@
     <textarea name="bio" rows="4" cols="30"></textarea><br><br>
 
     <label>Doctor photo</label>
-    <input type="file" name="photo"><br><br>
+    <input type="file" name="photo" accept="image/*"><br><br>
 
     <button type="submit">Submit</button>
 

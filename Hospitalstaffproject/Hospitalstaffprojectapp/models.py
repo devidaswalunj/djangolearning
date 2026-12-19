@@ -14,5 +14,5 @@ class Doctor(models.Model):
     years_of_experience = models.IntegerField(default=0)
     consultation_fee = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
-    doctor_photo=models.ImageField(blank=True)
+    doctor_photo = models.ImageField(upload_to='doctors/', null=True, blank=True)
 

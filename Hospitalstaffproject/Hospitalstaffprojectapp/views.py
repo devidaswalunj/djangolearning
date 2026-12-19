@@ -12,28 +12,37 @@ def allstaff(request):
 
 
 def insertdoctor(request):
-    if request.method=="POST":
-        docid=request.POST.get('docid')
-        fname=request.POST.get('fname')
-        mname=request.POST.get('mname')
-        lname=request.POST.get('lname')
-        gender=request.POST.get('gender')
-        dob=request.POST.get('dob')
-        email=request.POST.get('email')
-        phone=request.POST.get('phone')
-        reg_no=request.POST.get('reg_no')
-        yoe=request.POST.get('yoe')
-        consultation_fee=request.POST.get('consultation_fee')
-        bio=request.POST.get('bio')
-        photo=request.FILES.get('photo')
+    if request.method == "POST":
+        docid = request.POST.get('docid') or None
+        fname = request.POST.get('fname')
+        mname = request.POST.get('mname') or None
+        lname = request.POST.get('lname')
+        gender = request.POST.get('gender') or None
+        dob = request.POST.get('dob') or None
+        email = request.POST.get('email')
+        phone = request.POST.get('phone')
+        reg_no = request.POST.get('reg_no')
+        yoe = request.POST.get('yoe') or 0
+        consultation_fee = request.POST.get('consultation_fee') or None
+        bio = request.POST.get('bio') or None
+        photo = request.FILES.get('photo')
 
-        doc = Doctor(doctor_id=docid, first_name=fname, middle_name=mname, last_name=lname, gender=gender, date_of_birth=dob,
-        email=email, phone_number=phone, registration_number=reg_no, years_of_experience=yoe, consultation_fee=consultation_fee,
-        bio=bio, doctor_photo=photo)
+        doc = Doctor(
+            doctor_id=docid,
+            first_name=fname,
+            middle_name=mname,
+            last_name=lname,
+            gender=gender,
+            date_of_birth=dob,
+            email=email,
+            phone_number=phone,
+            registration_number=reg_no,
+            years_of_experience=yoe,
+            consultation_fee=consultation_fee,
+            bio=bio,
+            doctor_photo=photo,
+        )
         doc.save()
         return redirect('allstaff')
 
-    else:
-        doc=Doctor()
-        data=Doctor.objects.all()
-        return render(request,'HospitalstaffprojectappTemplates/insertdoctor.html',{'data':data})
+    return render(request, 'HospitalstaffprojectappTemplates/insertdoctor.html')

@@ -1,0 +1,50 @@
+
+body {
+    background-color: #1458bd;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    min-height: 65px;
+}
+
+/* Dashboard cards */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* Table */
+.table th {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 15px 12px;
+}
+
+.table td {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 12px;
+}
+
+/* Student image */
+.table img {
+    object-fit: cover;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}

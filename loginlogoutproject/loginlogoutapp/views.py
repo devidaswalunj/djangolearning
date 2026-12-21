@@ -42,7 +42,7 @@ def user_login(request):
 
 
     return render(request, 'loginlogoutapp/login.html')
-
+   
 @login_required
 def home(request):
     return render(request, 'loginlogoutapp/home.html')

@@ -218,11 +218,17 @@ input[type="file"] {
                     </a>
                 </li>
 
-                <li class="nav-item">
+                <!-- <li class="nav-item">
                     <a class="nav-link" href="#">
                         <i class="bi bi-box-arrow-right"></i> Logout
                     </a>
-                </li>
+                </li> -->
+                <form method="post" action="{% url 'user_logout' %}">
+                            {% csrf_token %}
+                            <li class="nav-item">
+                            <button type="submit" class="bi bi-box-arrow-right">Logout</button>
+                            </li>
+                        </form>
 
             </ul>
         </div>

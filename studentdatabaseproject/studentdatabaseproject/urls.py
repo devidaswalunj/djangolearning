@@ -21,8 +21,12 @@ from django.conf import settings
 from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('register/', views.register, name='register'),
+    path('login_user/', views.user_login, name='login_user'),
     path('insertstudent/',views.insertstudent, name='insertstudent'),
     path('studentrecord/',views.studentrecord, name='studentrecord'),
     path('updatestudent/<int:id>', views.updatestudent, name='updatestudent'),
     path('deletestudent/<int:id>', views.deletestudent, name='deletestudent'),
+     path("user_logout/", views.user_logout, name="user_logout"),
+
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

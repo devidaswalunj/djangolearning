@@ -40,6 +40,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'studentdatabaseapp'
 ]
+LOGIN_URL='user_login'
+LOGIN_REDIRECT_URL='home'
+LOGOUT_REDIRECT='user_login'
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

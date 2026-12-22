@@ -1,218 +1,745 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Student</title>
+
+    <title>Update Student | Student Management</title>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #c4b5fd, #a5c8ff, #f5c2e7);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(100deg, #111827, #312e81, #512da8);
+        }
+
+        .navbar-brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .navbar .nav-link {
+            color: white;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-left: 5px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            background: #a000ff;
+            color: white;
+        }
+
+        /* Main Card */
+        .update-card {
+            max-width: 1050px;
+            margin: 50px auto;
+            border: none;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        /* Gradient Header */
+        .card-heading {
+            background: linear-gradient(110deg, #4776e6, #9b4de0, #e843a8);
+            color: white;
+            padding: 35px 20px;
+        }
+
+        .card-heading i {
+            font-size: 55px;
+        }
+
+        /* Card Body */
+        .card-body {
+            background: #fbfcff;
+            padding: 40px;
+        }
+
+        /* Labels */
+        .form-label {
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 9px;
+        }
+
+        /* Input Groups */
+        .input-group-text {
+            background: #f1f5ff;
+            border: 1px solid #d3dafa;
+            color: #059669;
+            border-radius: 10px 0 0 10px;
+            padding: 12px 16px;
+        }
+
+        .form-control,
+        .form-select {
+            background-color: #f7f9ff;
+            border: 1px solid #d3dafa;
+            border-radius: 0 10px 10px 0;
+            padding: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            border-color: #8155df;
+            box-shadow: 0 0 0 0.2rem rgba(129,85,223,.15);
+        }
+
+        /* Student Photo */
+        .student-photo {
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #8155df;
+            padding: 3px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.12);
+        }
+
+        /* Update Button */
+        .btn-theme {
+            background: linear-gradient(100deg, #4776e6, #9b4de0, #e843a8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn-theme:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(128,70,210,.3);
+        }
+
+        /* Cancel Button */
+        .btn-cancel {
+            border: 2px solid #8155df;
+            color: #7042bd;
+            border-radius: 10px;
+            padding: 10px 30px;
+            font-weight: 700;
+        }
+
+        .btn-cancel:hover {
+            background: #8155df;
+            color: white;
+        }
+
+        .section-title {
+            color: #4f46a5;
+            font-weight: 700;
+            border-bottom: 2px solid #e0d7ff;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        @media(max-width: 576px) {
+
+            .card-body {
+                padding: 25px 20px;
+            }
+
+            .update-card {
+                margin: 25px auto;
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body class="bg-light">
 
-<header>
-    <nav aria-label="Primary">
-        <ul class="nav nav-pills">
-            <li class="nav-item">
-                <a class="nav-link" href="{% url 'studentrecord' %}">Student Database</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{% url 'insertstudent' %}">Add New</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#">Logout</a>
-            </li>
-        </ul>
-    </nav>
-</header>
+<body>
 
-<main class="container mt-5 mb-5">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow-lg">
 
-    <div class="card shadow-lg border-0">
+    <div class="container-fluid px-4">
 
-        <div class="card-header bg-primary text-white text-center py-3">
-            <h1 id="update-student-heading" class="h2 mb-0">Update Student</h1>
+        <a class="navbar-brand" href="{% url 'studentrecord' %}">
+
+            <i class="bi bi-mortarboard-fill text-warning me-2"></i>
+
+            Student Management
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'studentrecord' %}">
+
+                        <i class="bi bi-house-door"></i>
+                        Student Database
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{% url 'insertstudent' %}">
+
+                        <i class="bi bi-person-plus-fill"></i>
+                        Add New
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#">
+
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+
+                    </a>
+
+                </li>
+
+            </ul>
+
         </div>
 
-        <div class="card-body p-4">
+    </div>
+
+</nav>
+
+
+<!-- Main Container -->
+<main class="container-fluid px-3 px-md-4">
+
+    <div class="card update-card shadow-lg">
+
+
+        <!-- Gradient Header -->
+        <div class="card-heading text-center">
+
+            <i class="bi bi-person-vcard-fill"></i>
+
+            <h1 class="fw-bold mt-3 mb-2">
+                Update Student
+            </h1>
+
+            <p class="mb-0 fs-6">
+                Modify student details and update the existing record
+            </p>
+
+        </div>
+
+
+        <!-- Card Body -->
+        <div class="card-body">
+
+
+            <div class="text-center mb-4">
+
+                <h4 class="fw-bold text-dark">
+                    Student Information
+                </h4>
+
+                <p class="text-muted">
+                    Update the required student details below
+                </p>
+
+            </div>
+
 
             <form action="{% url 'updatestudent' stu.student_id %}"
                   method="post"
-                  enctype="multipart/form-data"
-                  aria-labelledby="update-student-heading">
+                  enctype="multipart/form-data">
 
                 {% csrf_token %}
 
-                <div class="row">
+
+                <div class="row g-4">
+
 
                     <!-- Student ID -->
-                    <div class="col-md-6 mb-3">
-                        <label for="student_id" class="form-label">Student ID</label>
-                        <input type="number" id="student_id" name="student_id"
-                               class="form-control"
-                               value="{{ stu.student_id }}" readonly>
+                    <div class="col-md-6">
+
+                        <label for="student_id" class="form-label">
+
+                            <i class="bi bi-hash text-success me-1"></i>
+                            Student ID
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-card-list"></i>
+                            </span>
+
+                            <input type="number"
+                                   id="student_id"
+                                   name="student_id"
+                                   class="form-control"
+                                   value="{{ stu.student_id }}"
+                                   readonly>
+
+                        </div>
+
                     </div>
+
 
                     <!-- First Name -->
-                    <div class="col-md-6 mb-3">
-                        <label for="fname" class="form-label">First Name</label>
-                        <input type="text" id="fname" name="fname"
-                               class="form-control"
-                               autocomplete="given-name"
-                               maxlength="100"
-                               value="{{ stu.first_name }}" required>
+                    <div class="col-md-6">
+
+                        <label for="fname" class="form-label">
+
+                            <i class="bi bi-person text-success me-1"></i>
+                            First Name
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+
+                            <input type="text"
+                                   id="fname"
+                                   name="fname"
+                                   class="form-control"
+                                   placeholder="Enter first name"
+                                   value="{{ stu.first_name }}"
+                                   maxlength="100"
+                                   autocomplete="given-name"
+                                   required>
+
+                        </div>
+
                     </div>
+
 
                     <!-- Middle Name -->
-                    <div class="col-md-6 mb-3">
-                        <label for="mname" class="form-label">Middle Name</label>
-                        <input type="text" id="mname" name="mname"
-                               class="form-control"
-                               autocomplete="additional-name"
-                               maxlength="100"
-                               value="{{ stu.middle_name }}">
+                    <div class="col-md-6">
+
+                        <label for="mname" class="form-label">
+
+                            <i class="bi bi-person text-success me-1"></i>
+                            Middle Name
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-person"></i>
+                            </span>
+
+                            <input type="text"
+                                   id="mname"
+                                   name="mname"
+                                   class="form-control"
+                                   placeholder="Enter middle name"
+                                   value="{{ stu.middle_name }}"
+                                   maxlength="100"
+                                   autocomplete="additional-name">
+
+                        </div>
+
                     </div>
+
 
                     <!-- Last Name -->
-                    <div class="col-md-6 mb-3">
-                        <label for="lname" class="form-label">Last Name</label>
-                        <input type="text" id="lname" name="lname"
-                               class="form-control"
-                               autocomplete="family-name"
-                               maxlength="100"
-                               value="{{ stu.last_name }}" required>
+                    <div class="col-md-6">
+
+                        <label for="lname" class="form-label">
+
+                            <i class="bi bi-person text-success me-1"></i>
+                            Last Name
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+
+                            <input type="text"
+                                   id="lname"
+                                   name="lname"
+                                   class="form-control"
+                                   placeholder="Enter last name"
+                                   value="{{ stu.last_name }}"
+                                   maxlength="100"
+                                   autocomplete="family-name"
+                                   required>
+
+                        </div>
+
                     </div>
+
 
                     <!-- Gender -->
-                    <div class="col-md-6 mb-3">
-                        <label for="gender" class="form-label">Gender</label>
-                        <select id="gender" name="gender" class="form-select" autocomplete="sex">
-                            <option value="">Select Gender</option>
+                    <div class="col-md-6">
 
-                            <option value="Male"
-                                {% if stu.gender == "Male" %}selected{% endif %}>
-                                Male
-                            </option>
+                        <label for="gender" class="form-label">
 
-                            <option value="Female"
-                                {% if stu.gender == "Female" %}selected{% endif %}>
-                                Female
-                            </option>
+                            <i class="bi bi-gender-ambiguous text-success me-1"></i>
+                            Gender
 
-                            <option value="Other"
-                                {% if stu.gender == "Other" %}selected{% endif %}>
-                                Other
-                            </option>
-                        </select>
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-gender-ambiguous"></i>
+                            </span>
+
+                            <select id="gender"
+                                    name="gender"
+                                    class="form-select">
+
+                                <option value="">Select Gender</option>
+
+                                <option value="Male"
+                                    {% if stu.gender == "Male" %}selected{% endif %}>
+                                    Male
+                                </option>
+
+                                <option value="Female"
+                                    {% if stu.gender == "Female" %}selected{% endif %}>
+                                    Female
+                                </option>
+
+                                <option value="Other"
+                                    {% if stu.gender == "Other" %}selected{% endif %}>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
                     </div>
+
 
                     <!-- Date of Birth -->
-                    <div class="col-md-6 mb-3">
-                        <label for="dob" class="form-label">Date of Birth</label>
-                        <input type="date" id="dob" name="dob"
-                               class="form-control"
-                               autocomplete="bday"
-                               value="{{ stu.date_of_birth|date:'Y-m-d' }}">
+                    <div class="col-md-6">
+
+                        <label for="dob" class="form-label">
+
+                            <i class="bi bi-calendar-event text-success me-1"></i>
+                            Date of Birth
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-calendar3"></i>
+                            </span>
+
+                            <input type="date"
+                                   id="dob"
+                                   name="dob"
+                                   class="form-control"
+                                   value="{{ stu.date_of_birth|date:'Y-m-d' }}"
+                                   autocomplete="bday">
+
+                        </div>
+
                     </div>
+
 
                     <!-- Email -->
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">Email</label>
-                        <input type="email" id="email" name="email"
-                               class="form-control"
-                               autocomplete="email"
-                               autocorrect="off"
-                               autocapitalize="none"
-                               spellcheck="false"
-                               maxlength="255"
-                               value="{{ stu.email }}" required>
+                    <div class="col-md-6">
+
+                        <label for="email" class="form-label">
+
+                            <i class="bi bi-envelope text-success me-1"></i>
+                            Email Address
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope-fill"></i>
+                            </span>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter email address"
+                                   value="{{ stu.email }}"
+                                   maxlength="255"
+                                   autocomplete="email"
+                                   autocorrect="off"
+                                   autocapitalize="none"
+                                   spellcheck="false"
+                                   required>
+
+                        </div>
+
                     </div>
 
-                    <!-- Phone Number -->
-                    <div class="col-md-6 mb-3">
-                        <label for="phone" class="form-label">Phone Number</label>
-                        <input type="tel" id="phone" name="phone"
-                               class="form-control"
-                               autocomplete="tel"
-                               value="{{ stu.phone_number }}"
-                               maxlength="20" required>
+
+                    <!-- Phone -->
+                    <div class="col-md-6">
+
+                        <label for="phone" class="form-label">
+
+                            <i class="bi bi-telephone text-success me-1"></i>
+                            Phone Number
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-phone-fill"></i>
+                            </span>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   class="form-control"
+                                   placeholder="Enter phone number"
+                                   value="{{ stu.phone_number }}"
+                                   maxlength="20"
+                                   autocomplete="tel"
+                                   required>
+
+                        </div>
+
                     </div>
 
-                    <!-- Year of Admission -->
-                    <div class="col-md-6 mb-3">
-                        <label for="yoa" class="form-label">Year of Admission</label>
-                        <input type="number" id="yoa" name="yoa"
-                               class="form-control"
-                               value="{{ stu.years_of_admission }}">
+
+                    <!-- Admission Year -->
+                    <div class="col-md-6">
+
+                        <label for="yoa" class="form-label">
+
+                            <i class="bi bi-calendar-check text-success me-1"></i>
+                            Year of Admission
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-calendar-range"></i>
+                            </span>
+
+                            <input type="number"
+                                   id="yoa"
+                                   name="yoa"
+                                   class="form-control"
+                                   placeholder="Enter admission year"
+                                   value="{{ stu.years_of_admission }}">
+
+                        </div>
+
                     </div>
+
 
                     <!-- Fee -->
-                    <div class="col-md-6 mb-3">
-                        <label for="fee" class="form-label">Fee</label>
-                        <input type="number" id="fee" name="fee"
-                               class="form-control"
-                               step="0.01"
-                               value="{{ stu.fee }}">
+                    <div class="col-md-6">
+
+                        <label for="fee" class="form-label">
+
+                            <i class="bi bi-currency-rupee text-success me-1"></i>
+                            Student Fee
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-wallet-fill"></i>
+                            </span>
+
+                            <input type="number"
+                                   id="fee"
+                                   name="fee"
+                                   class="form-control"
+                                   placeholder="Enter fee amount"
+                                   step="0.01"
+                                   value="{{ stu.fee }}">
+
+                        </div>
+
                     </div>
 
-                    <!-- Course Name -->
-                    <div class="col-md-6 mb-3">
-                        <label for="course_name" class="form-label">Course Name</label>
-                        <input type="text" id="course_name" name="course_name"
-                               class="form-control"
-                               value="{{ stu.course_name }}"
-                               maxlength="10" required>
+
+                    <!-- Course -->
+                    <div class="col-md-6">
+
+                        <label for="course_name" class="form-label">
+
+                            <i class="bi bi-book text-success me-1"></i>
+                            Course Name
+
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </span>
+
+                            <input type="text"
+                                   id="course_name"
+                                   name="course_name"
+                                   class="form-control"
+                                   placeholder="Enter course name"
+                                   value="{{ stu.course_name }}"
+                                   maxlength="10"
+                                   required>
+
+                        </div>
+
                     </div>
+
 
                     <!-- Student Photo -->
-                    <div class="col-md-12 mb-3">
+                    <div class="col-12">
 
-                        <label for="photo" class="form-label">Student Photo</label>
+                        <label for="photo" class="form-label">
+
+                            <i class="bi bi-image text-success me-1"></i>
+                            Student Photo
+
+                        </label>
+
 
                         {% if stu.photo %}
+
                             <div class="mb-3">
+
+                                <p class="text-muted small fw-semibold">
+                                    Current Student Photo:
+                                </p>
+
                                 <img src="{{ stu.photo.url }}"
-                                     width="120"
-                                     height="120"
-                                     class="img-thumbnail rounded"
-                                     style="object-fit: cover;"
+                                     class="student-photo"
                                      alt="Photo of {{ stu.first_name }} {{ stu.last_name }}">
+
                             </div>
+
+                        {% else %}
+
+                            <p class="text-muted small">
+                                No previous photo available.
+                            </p>
+
                         {% endif %}
 
-                        <input type="file" id="photo" name="photo"
-                               class="form-control"
+
+                        <input type="file"
+                               id="photo"
+                               name="photo"
+                               class="form-control rounded-3"
                                accept="image/*">
+
+                        <small class="text-muted">
+                            Leave empty to keep the existing photo.
+                        </small>
 
                     </div>
 
+
                 </div>
+
 
                 <!-- Buttons -->
-                <div class="d-flex gap-2 justify-content-center mt-3">
+                <div class="d-flex flex-wrap gap-3 justify-content-center mt-5">
 
-                    <button type="submit" class="btn btn-primary px-4">
+
+                    <button type="submit" class="btn btn-theme">
+
+                        <i class="bi bi-cloud-arrow-up-fill me-2"></i>
                         Update Student
+
                     </button>
 
+
                     <a href="{% url 'studentrecord' %}"
-                       class="btn btn-secondary px-4">
+                       class="btn btn-cancel">
+
+                        <i class="bi bi-x-circle me-2"></i>
                         Cancel
+
                     </a>
 
+
                 </div>
+
 
             </form>
 
         </div>
+
+
+        <!-- Footer -->
+        <div class="card-footer bg-white text-center py-3 border-0">
+
+            <i class="bi bi-shield-check text-success me-1"></i>
+
+            <small class="text-muted">
+                Student Management System | © 2026
+            </small>
+
+        </div>
+
+
     </div>
 
 </main>
 
+
 <!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+</script>
 
 </body>
 </html>
